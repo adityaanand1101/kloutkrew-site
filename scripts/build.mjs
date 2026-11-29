@@ -278,7 +278,14 @@ const page = (head, content, scripts = '') =>
 // Applied to every generated page in dist, including the static Webflow pages.
 const PUBLISHER_SCHEMA = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE,
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/favicon.png` } },
+  publisher: {
+    '@type': 'Organization', name: SITE_NAME, url: SITE,
+    logo: { '@type': 'ImageObject', url: `${SITE}/favicon.png` },
+    email: 'connect@kloutkrew.in', telephone: '+91-8375035325',
+    address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi', addressCountry: 'IN' },
+    areaServed: ['Worldwide', 'India', 'Delhi NCR', 'United States', 'United Kingdom', 'United Arab Emirates', 'Australia'],
+    knowsAbout: ['Brand identity', 'Logo design', 'Packaging design', 'Website design', 'Shopify stores', 'UI/UX design', 'Digital marketing', 'AI brand films', 'User-generated content'],
+  },
 }).replace(/</g, '\\u003c')}</script>`;
 function seoMetaPass(html, { tags = [], trail = null } = {}) {
   if (!html.includes('</head>')) return html;
