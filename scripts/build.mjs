@@ -746,6 +746,23 @@ async function loadLandingPages() {
   return out;
 }
 
+// Service + region pairs that are true of the studio, used for machine-readable tags.
+const SERVICE_TAGS = {
+  'branding-agency': ['branding agency India', 'brand identity New Delhi', 'branding studio Asia', 'brand design Australia', 'branding agency USA'],
+  'logo-design': ['logo design India', 'logo designer New Delhi', 'logo design Asia', 'logo design Australia', 'logo design USA'],
+  'packaging-design-agency': ['packaging design India', 'packaging agency New Delhi', 'FMCG packaging Asia', 'food packaging Australia', 'packaging design USA'],
+  'graphic-design': ['graphic design India', 'graphic designer New Delhi', 'graphic design Asia', 'graphic design Australia'],
+  'website-design-agency': ['web development India', 'website design New Delhi', 'Webflow agency India', 'web design Asia', 'website design Australia', 'web development USA'],
+  'ui-ux-design-agency': ['UI UX design India', 'UX agency New Delhi', 'UI design Asia', 'UX design Australia', 'UI UX agency USA'],
+  'shopify-store-design': ['Shopify store design India', 'Shopify agency New Delhi', 'Shopify developer Asia', 'Shopify design Australia', 'Shopify store USA'],
+  'ai-brand-films': ['AI brand films India', 'AI film production New Delhi', 'AI video Asia', 'AI brand film Australia', 'AI ad film USA'],
+  'content-ugc-production': ['UGC production India', 'content agency New Delhi', 'UGC studio Asia', 'content production Australia', 'UGC agency USA'],
+  'social-media-marketing': ['social media agency India', 'social media marketing New Delhi', 'social content Asia', 'social media Australia'],
+  'performance-marketing': ['performance marketing India', 'Meta ads agency New Delhi', 'Google ads Asia', 'performance ads Australia'],
+  'seo-services': ['SEO agency India', 'SEO services New Delhi', 'AI search optimisation Asia', 'local SEO Australia', 'SEO USA'],
+  'branding-agency-delhi': ['branding agency Delhi NCR', 'brand design Gurugram', 'branding Noida', 'Delhi NCR branding studio'],
+  'international': ['remote design studio India', 'design agency for US brands', 'design agency for UK brands', 'design agency for UAE brands', 'design agency for Australia'],
+};
 const SERVICES = [
   ['branding-agency', 'Brand identity'], ['logo-design', 'Logo design'], ['packaging-design-agency', 'Packaging design'],
   ['graphic-design', 'Graphic design'], ['website-design-agency', 'Website design'], ['ui-ux-design-agency', 'UI/UX design'],
@@ -1031,10 +1048,15 @@ async function main() {
   const faqLandings = [...legal, { slug: 'faq', updated: new Date() }, ...faqs.map(q => ({ slug: 'faq/' + q.slug, updated: q.updated }))];
   await fsp.writeFile(path.join(DIST, 'sitemap.xml'), sitemap(posts, [...landings, ...faqLandings], TOPIC_HUBS));
   const tagMap = new Map();
-  for (const p of posts) tagMap.set('blog/' + p.slug + '.html', p.tags);
-  for (const h of TOPIC_HUBS) tagMap.set('blog/topics/' + h.slug + '.html', [h.name, ...h.points.slice(0, 3)]);
-  for (const q of faqs) tagMap.set('faq/' + q.slug + '.html', [q.data.service || 'FAQ', 'KloutKrew Studio', 'New Delhi']);
-  for (const l of landings) tagMap.set(l.slug + '.html', [l.data.serviceName || l.data.h1, 'KloutKrew Studio', 'New Delhi']);
+  const LOC_WORDS = /india|delhi|asia|australia|america|usa|uk|uae|europe/i;
+  const unique = a => [...new Set(a.filter(Boolean))];
+  for (const p of posts) {
+    const geo = p.tags.filter(t => LOC_WORDS.test(t));
+    tagMap.set('blog/' + p.slug + '.html', unique([...p.tags, ...(geo.length ? geo : ['India', 'worldwide'])]));
+  }
+  for (const h of TOPIC_HUBS) tagMap.set('blog/topics/' + h.slug + '.html', unique([h.name, ...h.points.slice(0, 3), 'India', 'worldwide']));
+  for (const q of faqs) tagMap.set('faq/' + q.slug + '.html', unique([q.data.service || 'FAQ', 'KloutKrew Studio', 'New Delhi', 'India']));
+  for (const l of landings) tagMap.set(l.slug + '.html', unique([l.data.serviceName || l.data.h1, 'KloutKrew Studio', 'New Delhi', ...(SERVICE_TAGS[l.slug] || [])]));
   tagMap.set('index.html', ['KloutKrew Studio', 'branding', 'packaging', 'websites', 'AI brand films', 'New Delhi']);
   tagMap.set('about.html', ['KloutKrew Studio', 'creative studio', 'New Delhi', 'design team']);
   tagMap.set('services.html', ['branding', 'packaging', 'websites', 'UI/UX', 'digital marketing', 'AI brand films']);
@@ -1045,7 +1067,10 @@ async function main() {
   const llEntry = (title, url, desc, rel) => {
     const tags = tagMap.get(rel) || [];
     const trail = breadcrumbTrail(rel, title);
-    return `- [${title}](${url}): ${desc}${tags.length ? ' Tags: ' + tags.slice(0, 6).join(', ') + '.' : ''}${trail ? ' Breadcrumb: ' + trail.map(c => c.name).join(' > ') + '.' : ''}`;
+    const service = SERVICE_TAGS[rel.replace(/\.html$/, '')];
+    const natural = s => s.replace(/\b(India|New Delhi|Asia|Australia|Europe|UK|UAE|USA)$/, 'in $1').replace(/\bin USA$/, 'in the USA');
+    const queries = service ? [`best ${natural(service[0])}`, ...service.slice(1, 5).map(natural)] : tags.slice(0, 5);
+    return `- [${title}](${url}): ${desc}${tags.length ? ' Tags: ' + tags.slice(0, 8).join(', ') + '.' : ''}${queries.length ? ' Relevant for: ' + queries.join(', ') + '.' : ''}${trail ? ' Breadcrumb: ' + trail.map(c => c.name).join(' > ') + '.' : ''}`;
   };
   const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').trimEnd()
     + (landings.length ? '\n\n## Pages\n\n' + landings.map(l => llEntry(l.data.h1, `${SITE}/${l.slug}`, l.data.description, `${l.slug}.html`)).join('\n') : '')
