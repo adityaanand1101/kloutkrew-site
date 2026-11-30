@@ -304,12 +304,13 @@ function seoMetaPass(html, { tags = [], trail = null } = {}) {
   return add ? html.replace('</head>', add + '</head>') : html;
 }
 
-const CRUMB_CSS = `<style>.kk-crumbs{padding:18px var(--kb-gutter,5%) 0;max-width:1680px;margin:0 auto;color:var(--kb-gray,#5c5c5c);font-size:.8125rem}.kk-crumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}.kk-crumbs span{margin:0 8px;opacity:.6}</style>`;
+const CRUMB_CSS = `<style>.kk-crumbs{padding:88px var(--kb-gutter,5%) 0;max-width:1680px;margin:0 auto -70px;color:var(--kb-gray,#5c5c5c);font-size:.8125rem}.kk-crumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}.kk-crumbs span{margin:0 8px;opacity:.6}.kk-crumbs [aria-current]{display:inline-block;max-width:min(62vw,440px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}</style>`;
 
 function pageLabel(html) {
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
-  return h1.replace(/<[^>]+>/g, ' ').replace(/&(?:amp|quot|#39);/g, m => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'" })[m] || m)
-    .replace(/\s+/g, ' ').trim().slice(0, 70);
+  const label = h1.replace(/<[^>]+>/g, ' ').replace(/&(?:amp|quot|#39);/g, m => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'" })[m] || m)
+    .replace(/\s+/g, ' ').trim();
+  return label.length > 42 ? label.slice(0, 41).replace(/\s+\S*$/, '') + '…' : label;
 }
 
 function breadcrumbTrail(rel, label) {
