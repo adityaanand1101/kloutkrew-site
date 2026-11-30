@@ -295,6 +295,9 @@ function seoMetaPass(html, { tags = [], trail = null } = {}) {
   const desc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1];
   if (desc && !/<meta property="og:description"/i.test(html)) add += `<meta property="og:description" content="${desc}"/>`;
   if (desc && !/<meta name="twitter:description"/i.test(html)) add += `<meta name="twitter:description" content="${desc}"/>`;
+  const canonTag = (html.match(/<link[^>]*rel="canonical"[^>]*>/i) || [])[0] || '';
+  const canonical = (canonTag.match(/href="([^"]*)"/i) || [])[1] || '';
+  if (canonical && !/<meta property="og:url"/i.test(html)) add += `<meta property="og:url" content="${canonical}"/>`;
   const keywords = tags.filter(Boolean).join(', ');
   if (keywords && !/<meta name="keywords"/i.test(html)) add += `<meta name="keywords" content="${esc(keywords)}"/>`;
   if (trail && !/"@type":"BreadcrumbList"/.test(html)) {
