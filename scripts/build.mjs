@@ -360,22 +360,22 @@ function breadcrumbPass(html, trail) {
 
 const TICKER_CSS = `<style>
 .kk-cta{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;padding:56px 0 64px!important;margin:0!important;background:transparent!important}
-.kk-cta-row{width:100%;overflow:hidden;white-space:nowrap}
-.kk-cta-track{display:flex;width:max-content;animation:kk-marquee 26s linear infinite;will-change:transform}
-.kk-cta-row--bottom .kk-cta-track{animation-direction:reverse;animation-duration:30s}
+.kk-cta-row{display:flex;width:100%;overflow:hidden;white-space:nowrap}
+.kk-cta-track{display:flex;flex:none;animation:kk-marquee 28s linear infinite;will-change:transform;backface-visibility:hidden}
+.kk-cta-row--bottom .kk-cta-track{animation-direction:reverse}
 .kk-cta-track span{flex:none;font-family:'Bebas Neue','Bebasneue',Arial,sans-serif;font-size:clamp(64px,9vw,150px);line-height:1;letter-spacing:.01em;padding-right:48px;color:#8e8e8e}
 .kk-cta-row--bottom .kk-cta-track span{color:transparent;-webkit-text-stroke:1px #b9b9b9}
 .kk-cta-button{display:flex;align-items:center;gap:18px;align-self:center;margin:28px auto;padding:18px 34px;border:2px solid #000;border-radius:999px;background:#eaffb1;color:#000;text-decoration:none;font-family:'Bebas Neue','Bebasneue',Arial,sans-serif;font-size:clamp(26px,3vw,42px);line-height:1;position:relative;z-index:2}
 .kk-cta-button:hover{background:#000;color:#eaffb1}
 .button_line_mask{opacity:0}
 a:hover .button_line_mask,button:hover .button_line_mask{opacity:1}
-@keyframes kk-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes kk-marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.kk-cta-track{animation:none}}
 </style>`;
 const CTA_MARKUP = `<section class="cta_section kk-cta">
-<div class="kk-cta-row kk-cta-row--top"><div class="kk-cta-track"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span><span aria-hidden="true">Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div></div>
+<div class="kk-cta-row kk-cta-row--top"><div class="kk-cta-track"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div><div class="kk-cta-track" aria-hidden="true"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div></div>
 <a href="/contact-us" class="kk-cta-button"><span>Let’s Contact</span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<div class="kk-cta-row kk-cta-row--bottom"><div class="kk-cta-track"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span><span aria-hidden="true">Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div></div>
+<div class="kk-cta-row kk-cta-row--bottom"><div class="kk-cta-track"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div><div class="kk-cta-track" aria-hidden="true"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div></div>
 </section>`;
 function tickerPass(html) {
   if (!/<section class="cta_section">/.test(html) || html.includes('kk-cta-row')) return html;
