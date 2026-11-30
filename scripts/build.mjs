@@ -308,7 +308,12 @@ const CRUMB_CSS = `<style>.kk-crumbs{padding:88px var(--kb-gutter,5%) 0;max-widt
 
 function pageLabel(html) {
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
-  const label = h1.replace(/<[^>]+>/g, ' ').replace(/&(?:amp|quot|#39);/g, m => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'" })[m] || m)
+  const label = h1.replace(/<[^>]+>/g, ' ')
+    .replace(/&#(x[0-9a-f]+|\d+);/gi, (_, n) => {
+      const code = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : parseInt(n, 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ').trim();
   return label.length > 42 ? label.slice(0, 41).replace(/\s+\S*$/, '') + '…' : label;
 }
@@ -323,6 +328,8 @@ function breadcrumbTrail(rel, label) {
   if (rel === 'faq.html') return [home, { name: 'FAQ', path: '/faq' }];
   if (rel.startsWith('faq/')) return [home, { name: 'FAQ', path: '/faq' }, { name: label || 'Question', path }];
   if (SERVICES.some(([s]) => s === rel.replace(/\.html$/, ''))) return [home, { name: 'Services', path: '/services' }, { name: label || 'Service', path }];
+  const STATIC_LABELS = { 'about.html': 'About', 'services.html': 'Services', 'works.html': 'Works', 'contact-us.html': 'Contact' };
+  if (STATIC_LABELS[rel]) return [home, { name: STATIC_LABELS[rel], path }];
   return [home, { name: label || 'Page', path }];
 }
 
