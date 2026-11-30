@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a Branding Agency in Delhi"
-seoTitle: "How to Choose a Branding Agency in Delhi (2026 Guide)"
+seoTitle: "How to Choose a Branding Agency in Delhi"
 description: "A practical guide to choosing a branding agency in Delhi NCR: what to look for, portfolio checks, questions, pricing and red flags."
 date: 2026-11-21
 category: "Branding"
