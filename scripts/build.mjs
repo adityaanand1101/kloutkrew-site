@@ -358,6 +358,23 @@ function breadcrumbPass(html, trail) {
   return bodyTag ? html.replace(bodyTag[0], bodyTag[0] + nav) : html;
 }
 
+const TICKER_CSS = `<style>
+.cta_ticker_row{display:flex;width:100%;overflow:hidden}
+.kk-ticker-track{display:flex;flex:none;animation:kk-ticker 30s linear infinite;will-change:transform}
+.cta_ticker_row:nth-of-type(2) .kk-ticker-track{animation-direction:reverse;animation-duration:34s}
+.cta_ticker_text{line-height:1;white-space:nowrap}
+.cta_section .cta_button{z-index:2}
+@keyframes kk-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.kk-ticker-track{animation:none}}
+</style>`;
+function tickerPass(html) {
+  if (!html.includes('class="cta_ticker_row"') || html.includes('kk-ticker-track')) return html;
+  const rows = /<div class="cta_ticker_row">(?:\s*(?:<h2|<div)[^>]*>[\s\S]*?<\/(?:h2|div)>){2}\s*<\/div>/g;
+  const next = html.replace(rows, row => row.replace('<div class="cta_ticker_row">', '<div class="cta_ticker_row"><div class="kk-ticker-track">') + '</div>');
+  if (next === html) return html;
+  return next.replace('</head>', TICKER_CSS + '</head>');
+}
+
 // Title attributes for images that don't have one (derived from their alt text).
 function imageTitlePass(html) {
   return html.replace(/<img\b[^>]*>/gi, tag => {
@@ -1129,6 +1146,7 @@ async function main() {
     const trail = breadcrumbTrail(rel, pageLabel(html));
     { const h2 = seoMetaPass(html, { tags: tagMap.get(rel) || [], trail }); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = breadcrumbPass(html, trail); if (h2 !== html) { html = h2; changed = true; } }
+    { const h2 = tickerPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = imageTitlePass(html); if (h2 !== html) { html = h2; changed = true; } }
     if (changed) await fsp.writeFile(f, html);
   }
