@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a Packaging Design Agency in India (2026 Guide)"
-seoTitle: "How to Choose a Packaging Design Agency in India"
+seoTitle: "How to Choose a Packaging Design Agency in India (2026 Guide)"
 description: "What a packaging design agency does, what to look for, the questions to ask and the red flags to avoid for D2C, FMCG and food brands in India."
 date: 2026-11-20
 category: "Branding"
