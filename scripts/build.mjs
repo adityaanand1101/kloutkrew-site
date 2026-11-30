@@ -359,11 +359,15 @@ function breadcrumbPass(html, trail) {
 }
 
 const TICKER_CSS = `<style>
-.cta_ticker_row{display:flex;width:100%;overflow:hidden}
+.cta_section{display:flex;flex-direction:column;align-items:stretch}
+.cta_ticker_row{display:flex;width:100%;overflow:hidden;line-height:1}
+.cta_ticker_row + .cta_ticker_row{margin-top:6px}
 .kk-ticker-track{display:flex;flex:none;animation:kk-ticker 30s linear infinite;will-change:transform}
 .cta_ticker_row:nth-of-type(2) .kk-ticker-track{animation-direction:reverse;animation-duration:34s}
 .cta_ticker_text{line-height:1;white-space:nowrap}
-.cta_section .cta_button{z-index:2}
+.cta_button{position:relative!important;inset:auto!important;transform:none!important;margin:0 auto 40px!important;z-index:2;order:-1}
+.button_line_mask{opacity:0}
+a:hover .button_line_mask,button:hover .button_line_mask{opacity:1}
 @keyframes kk-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.kk-ticker-track{animation:none}}
 </style>`;
