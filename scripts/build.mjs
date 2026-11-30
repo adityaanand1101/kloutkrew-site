@@ -364,7 +364,7 @@ const TICKER_CSS = `<style>
 .cta_ticker_row + .cta_ticker_row{margin-top:6px}
 .kk-ticker-track{display:flex;flex:none;animation:kk-ticker 30s linear infinite;will-change:transform}
 .cta_ticker_row:nth-of-type(2) .kk-ticker-track{animation-direction:reverse;animation-duration:34s}
-.cta_ticker_text{line-height:1;white-space:nowrap}
+.cta_ticker_text{margin:0 var(--_spacing---spacing-semantics--spacing-3xl,60px) 0 0!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
 .cta_button{position:relative!important;inset:auto!important;transform:none!important;margin:0 auto 40px!important;z-index:2;order:-1}
 .button_line_mask{opacity:0}
 a:hover .button_line_mask,button:hover .button_line_mask{opacity:1}
