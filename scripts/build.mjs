@@ -359,23 +359,27 @@ function breadcrumbPass(html, trail) {
 }
 
 const TICKER_CSS = `<style>
-.cta_section{display:flex;flex-direction:column;align-items:stretch}
-.cta_ticker_row{display:flex;width:100%;overflow:hidden;line-height:1}
-.cta_ticker_row + .cta_ticker_row{margin-top:6px}
-.kk-ticker-track{display:flex;flex:none;animation:kk-ticker 30s linear infinite;will-change:transform}
-.cta_ticker_row:nth-of-type(2) .kk-ticker-track{animation-direction:reverse;animation-duration:34s}
-.cta_ticker_text{margin:0 var(--_spacing---spacing-semantics--spacing-3xl,60px) 0 0!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
-.cta_button{position:relative!important;inset:auto!important;transform:none!important;margin:0 auto 40px!important;z-index:2;order:-1}
+.kk-cta{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;padding:56px 0 64px!important;margin:0!important;background:transparent!important}
+.kk-cta-row{width:100%;overflow:hidden;white-space:nowrap}
+.kk-cta-track{display:flex;width:max-content;animation:kk-marquee 26s linear infinite;will-change:transform}
+.kk-cta-row--bottom .kk-cta-track{animation-direction:reverse;animation-duration:30s}
+.kk-cta-track span{flex:none;font-family:'Bebas Neue','Bebasneue',Arial,sans-serif;font-size:clamp(64px,9vw,150px);line-height:1;letter-spacing:.01em;padding-right:48px;color:#8e8e8e}
+.kk-cta-row--bottom .kk-cta-track span{color:transparent;-webkit-text-stroke:1px #b9b9b9}
+.kk-cta-button{display:flex;align-items:center;gap:18px;align-self:center;margin:28px auto;padding:18px 34px;border:2px solid #000;border-radius:999px;background:#eaffb1;color:#000;text-decoration:none;font-family:'Bebas Neue','Bebasneue',Arial,sans-serif;font-size:clamp(26px,3vw,42px);line-height:1;position:relative;z-index:2}
+.kk-cta-button:hover{background:#000;color:#eaffb1}
 .button_line_mask{opacity:0}
 a:hover .button_line_mask,button:hover .button_line_mask{opacity:1}
-@keyframes kk-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.kk-ticker-track{animation:none}}
+@keyframes kk-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.kk-cta-track{animation:none}}
 </style>`;
+const CTA_MARKUP = `<section class="cta_section kk-cta">
+<div class="kk-cta-row kk-cta-row--top"><div class="kk-cta-track"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span><span aria-hidden="true">Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div></div>
+<a href="/contact-us" class="kk-cta-button"><span>Let’s Contact</span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="kk-cta-row kk-cta-row--bottom"><div class="kk-cta-track"><span>Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span><span aria-hidden="true">Let’s Connect And Let’s Work Together&nbsp;&nbsp;/&nbsp;&nbsp;</span></div></div>
+</section>`;
 function tickerPass(html) {
-  if (!html.includes('class="cta_ticker_row"') || html.includes('kk-ticker-track')) return html;
-  const rows = /<div class="cta_ticker_row">(?:\s*(?:<h2|<div)[^>]*>[\s\S]*?<\/(?:h2|div)>){2}\s*<\/div>/g;
-  const next = html.replace(rows, row => row.replace('<div class="cta_ticker_row">', '<div class="cta_ticker_row"><div class="kk-ticker-track">') + '</div>');
-  if (next === html) return html;
+  if (!/<section class="cta_section">/.test(html) || html.includes('kk-cta-row')) return html;
+  const next = html.replace(/<section class="cta_section">[\s\S]*?<\/section>/, CTA_MARKUP);
   return next.replace('</head>', TICKER_CSS + '</head>');
 }
 
