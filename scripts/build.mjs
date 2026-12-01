@@ -26,6 +26,9 @@ const MEDIA_URL = '/blog-media';
 const CACHE_DIR = path.join(ROOT, 'node_modules', '.cache', 'kk-images');
 const SITE = 'https://kloutkrew.in';
 const SITE_NAME = 'KloutKrew Studio';
+const ORG_ID = `${SITE}/#organization`;
+const WEBSITE_ID = `${SITE}/#website`;
+const CANONICAL_KNOWS_ABOUT = ['Brand identity', 'Logo design', 'Packaging design', 'Website design', 'Shopify stores', 'UI/UX design', 'Digital marketing', 'AI brand films', 'User-generated content'];
 const DEFAULT_OG = `${SITE}/assets/og-default.jpg`;
 const INDEXNOW_KEY = '869664391aa65bf9d042173902dff1d6';
 const INCLUDE_DRAFTS = process.argv.includes('--drafts') || process.env.VERCEL_ENV === 'preview';
@@ -277,24 +280,69 @@ const page = (head, content, scripts = '') =>
 
 // Applied to every generated page in dist, including the static Webflow pages.
 const PUBLISHER_SCHEMA = `<script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE,
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': WEBSITE_ID, name: SITE_NAME, url: SITE,
   publisher: {
-    '@type': 'Organization', name: SITE_NAME, url: SITE,
+    '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE,
     logo: { '@type': 'ImageObject', url: `${SITE}/favicon.png` },
     email: 'connect@kloutkrew.in', telephone: '+91-8375035325',
     address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi', addressCountry: 'IN' },
     areaServed: ['Worldwide', 'India', 'Delhi NCR', 'United States', 'United Kingdom', 'United Arab Emirates', 'Australia'],
-    knowsAbout: ['Brand identity', 'Logo design', 'Packaging design', 'Website design', 'Shopify stores', 'UI/UX design', 'Digital marketing', 'AI brand films', 'User-generated content'],
+    knowsAbout: CANONICAL_KNOWS_ABOUT,
   },
 }).replace(/</g, '\\u003c')}</script>`;
+
+// One canonical entity across every page: give every matching Organization /
+// ProfessionalService node the same @id and the same knowsAbout list so search
+// engines and assistants can merge the scattered blocks into one entity.
+function entityPass(html) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (!blocks.length) return html;
+  let changed = false;
+  for (const block of blocks) {
+    let data;
+    try { data = JSON.parse(block[1]); } catch { continue; }
+    let touched = false;
+    const walk = node => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      const isOrg = types.includes('Organization') || types.includes('ProfessionalService');
+      if (isOrg && (node.name === SITE_NAME || node.url === SITE)) {
+        if (node['@id'] !== ORG_ID) { node['@id'] = ORG_ID; touched = true; }
+        if (JSON.stringify(node.knowsAbout) !== JSON.stringify(CANONICAL_KNOWS_ABOUT)) {
+          node.knowsAbout = CANONICAL_KNOWS_ABOUT; touched = true;
+        }
+      }
+      if (types.includes('WebSite') && node['@id'] !== WEBSITE_ID) { node['@id'] = WEBSITE_ID; touched = true; }
+      Object.values(node).forEach(walk);
+    };
+    walk(data);
+    if (!touched) continue;
+    const serialised = JSON.stringify(data).replace(/</g, '\\u003c');
+    html = html.replace(block[0], () => `<script type="application/ld+json">${serialised}</script>`);
+    changed = true;
+  }
+  return html;
+}
 function seoMetaPass(html, { tags = [], trail = null } = {}) {
   if (!html.includes('</head>')) return html;
   let add = '';
   if (!/<meta name="robots"/i.test(html)) add += '<meta name="robots" content="index, follow"/>';
   if (!/<meta name="publisher"/i.test(html)) add += `<meta name="publisher" content="${SITE_NAME}"/>`;
   const desc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1];
-  if (desc && !/<meta property="og:description"/i.test(html)) add += `<meta property="og:description" content="${desc}"/>`;
-  if (desc && !/<meta name="twitter:description"/i.test(html)) add += `<meta name="twitter:description" content="${desc}"/>`;
+  if (desc) {
+    // The Webflow source writes these tags as <meta content="..." property="og:description"/>,
+    // so a property-first regex never matched and a second tag was appended on every page.
+    // Normalise to one tag per key, using the page's canonical meta description.
+    const normalise = (re, canonical) => {
+      const found = html.match(re) || [];
+      if (!found.length) { add += canonical; return; }
+      let kept = false;
+      html = html.replace(re, () => { if (kept) return ''; kept = true; return canonical; });
+    };
+    normalise(/<meta[^>]*\bproperty=["']og:description["'][^>]*>/gi, `<meta property="og:description" content="${desc}"/>`);
+    normalise(/<meta[^>]*\bname=["']twitter:description["'][^>]*>/gi, `<meta name="twitter:description" content="${desc}"/>`);
+  }
   const canonTag = (html.match(/<link[^>]*rel="canonical"[^>]*>/i) || [])[0] || '';
   const canonical = (canonTag.match(/href="([^"]*)"/i) || [])[1] || '';
   if (canonical && !/<meta property="og:url"/i.test(html)) add += `<meta property="og:url" content="${canonical}"/>`;
@@ -1156,6 +1204,7 @@ async function main() {
     const rel = path.relative(DIST, f).replace(/\\/g, '/');
     const trail = breadcrumbTrail(rel, pageLabel(html));
     { const h2 = seoMetaPass(html, { tags: tagMap.get(rel) || [], trail }); if (h2 !== html) { html = h2; changed = true; } }
+    { const h2 = entityPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = breadcrumbPass(html, trail); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = tickerPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = imageTitlePass(html); if (h2 !== html) { html = h2; changed = true; } }
