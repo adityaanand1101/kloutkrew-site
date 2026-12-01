@@ -34,8 +34,19 @@
     } catch (e) {}
     data.forEach(function (v, k) { if (k !== '_honey' && k !== 'cf-turnstile-response') payload[k === 'field' ? 'Message' : k] = v; });
 
-    if (btn) { btn.disabled = true; if (btn.value) btn.value = 'Sending...'; }
+    var setLabel = function (t) { if (!btn) return; if (btn.tagName === 'INPUT') btn.value = t; else { var tx = btn.querySelectorAll('.button_text, .cta_button_text'); if (tx.length) tx.forEach(function (n) { n.textContent = t; }); else btn.textContent = t; } };
+    var origLabels = btn ? Array.prototype.map.call(btn.querySelectorAll('.button_text, .cta_button_text'), function (n) { return n.textContent; }) : [];
+    var restoreLabel = function () { if (!btn) return; if (btn.tagName === 'INPUT') btn.value = label; else { var tx = btn.querySelectorAll('.button_text, .cta_button_text'); if (tx.length) tx.forEach(function (n, i) { n.textContent = origLabels[i]; }); else btn.textContent = label; } };
+    if (btn) { btn.disabled = true; setLabel('Sending...'); }
     show(fail, false);
+    // The form service can be slow. After 8 s, reassure the visitor and offer WhatsApp without cancelling the send.
+    var slow = setTimeout(function () {
+      var note = wrap.querySelector('.kk-slow-note');
+      if (!note) { note = document.createElement('p'); note.className = 'kk-slow-note'; note.style.cssText = 'margin:10px 0 0;font-size:14px;opacity:.85'; form.appendChild(note); }
+      var lines = []; Object.keys(payload).forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'page') lines.push(k + ': ' + payload[k]); });
+      note.innerHTML = 'Still sending, this can take up to a minute. Or <a target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600" href="https://wa.me/918375035325?text=' + encodeURIComponent('Hi KloutKrew, here are my details:\n' + lines.join('\n')) + '">send it on WhatsApp</a>.';
+    }, 8000);
+    var clearSlow = function () { clearTimeout(slow); var n = wrap.querySelector('.kk-slow-note'); if (n) n.remove(); };
 
     function send() {
       return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
@@ -43,8 +54,9 @@
     }
     // One automatic retry; if it still fails, keep the lead by offering WhatsApp with their details filled in.
     send().catch(function () { return new Promise(function (res) { setTimeout(res, 1500); }).then(send); })
-      .then(function () { form.style.display = 'none'; show(done, true); if (window.gtag) gtag('event', isNewsletter ? 'sign_up' : 'generate_lead', { form_location: location.pathname }); if (!isNewsletter && window.kkLeadPixel) window.kkLeadPixel(); })
+      .then(function () { clearSlow(); form.style.display = 'none'; show(done, true); if (window.gtag) gtag('event', isNewsletter ? 'sign_up' : 'generate_lead', { form_location: location.pathname }); if (!isNewsletter && window.kkLeadPixel) window.kkLeadPixel(); })
       .catch(function (err) {
+        clearSlow();
         if (window.gtag) gtag('event', 'form_error', { form_location: location.pathname, error: String(err && err.message || err).slice(0, 90) });
         if (fail) {
           var lines = []; Object.keys(payload).forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'page') lines.push(k + ': ' + payload[k]); });
@@ -55,7 +67,7 @@
         }
         show(fail, true);
       })
-      .finally(function () { if (btn) { btn.disabled = false; if (btn.value) btn.value = label; } });
+      .finally(function () { if (btn) { btn.disabled = false; restoreLabel(); } });
   }, true);
 })();
 
