@@ -597,7 +597,7 @@ const TOPIC_HUBS = [
     description: 'Logos, colour, type and visual systems: how to build a brand identity that stays recognisable across your website, packaging and customer touchpoints.',
     intro: "A brand identity is the set of visual and verbal choices people recognise before they read a word: the mark, colour, type, imagery and the rules that hold them together. We treat it as a working system, not a single design file — something your team can apply to a website, a label or a sales deck without guessing.",
     points: ["What makes a mark distinctive in its category", "How colour and type choices survive real applications", "When a refresh is safer than a full rebrand", "What belongs in a guide your team will actually use"],
-    posts: ['brand-identity-process', 'brand-identity-stand-out', 'logo-design-cost-india', 'branding-cost-startup-india', 'graphics-design-trends-2026'] },
+    posts: ['brand-identity-process', 'brand-identity-stand-out', 'logo-design-cost-india', 'branding-cost-startup-india', 'graphics-design-trends-2026', 'brand-guidelines-what-to-include'] },
   { slug: 'brand-strategy', name: 'Brand strategy', service: '/branding-agency',
     description: 'Positioning, brand architecture and partner choices: how to decide what your brand stands for and how to organise products as a small company grows.',
     intro: "Strategy decides what a brand stands for and how the products under it sit together. For a growing company that usually means choosing a position, naming the range, and deciding which products get their own identity and which share a master brand. The articles here turn those decisions into steps a small team can take.",
