@@ -434,6 +434,22 @@ function tickerPass(html) {
   return next.replace('</head>', TICKER_CSS + '</head>');
 }
 
+// Safety net: any Webflow-hosted asset that slips back into a page is served locally.
+function localWebflowPath(url) {
+  const u = new URL(url);
+  let p = u.pathname.replace(/%2F/gi, '/');
+  if (u.hostname.includes('cloudfront')) return '/assets/vendor/' + path.basename(p);
+  if (p.startsWith('/gsap/')) return '/assets/vendor' + p;
+  if (/\/js\/[^/]+\.js$/i.test(p)) return '/assets/vendor/webflow/' + path.basename(p);
+  return '/assets/webflow' + p;
+}
+function webflowAssetPass(html) {
+  let next = html.replace(/https?:\/\/(?:cdn\.prod\.website-files\.com|d3e54v103j8qbb\.cloudfront\.net)\/[^\s"'<>),]+/g, url => localWebflowPath(url));
+  next = next.replace(/<link[^>]+href="https:\/\/cdn\.prod\.website-files\.com"[^>]*>/gi, '')
+    .replace(/<link[^>]+href="https:\/\/d3e54v103j8qbb\.cloudfront\.net"[^>]*>/gi, '');
+  return next;
+}
+
 // Title attributes for images that don't have one (derived from their alt text).
 function imageTitlePass(html) {
   return html.replace(/<img\b[^>]*>/gi, tag => {
@@ -1207,6 +1223,7 @@ async function main() {
     { const h2 = entityPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = breadcrumbPass(html, trail); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = tickerPass(html); if (h2 !== html) { html = h2; changed = true; } }
+    { const h2 = webflowAssetPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = imageTitlePass(html); if (h2 !== html) { html = h2; changed = true; } }
     if (changed) await fsp.writeFile(f, html);
   }
