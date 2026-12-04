@@ -19,6 +19,7 @@ faqs:
     a: 'A typical architecture website takes 4 to 6 weeks, depending on how many projects need to be written up and photographed.'
 cover: ./images/website-for-architects/cover.jpg
 coverAlt: "An architect portfolio website with project timeline and case studies"
+updated: 2026-12-04
 ---
 
 For an architecture practice, the website is the portfolio, the first meeting and the reference check all at once. Clients, developers and competition juries look at it before they ever call. Yet many **architect websites** are slow, hard to navigate on a phone and impossible to find on Google. Here's what a good one needs.
@@ -73,6 +74,31 @@ Webflow is our usual recommendation for architecture firms: it handles image-hea
 - Mobile layout tested on a real phone
 - Google Business Profile set up
 - Lighthouse performance checked
+
+## Writing project descriptions that work
+
+Photos attract attention; words explain your thinking. For each project, write a short description covering:
+
+- **The brief**: what the client needed, and any constraints such as site, budget or regulations.
+- **The idea**: the central concept that shaped the design.
+- **Key decisions**: materials, light, layout and how they serve the people using the space.
+- **The result**: how the building or interior works now, with a client quote if possible.
+- **Facts**: location, size, type, year, team and photographer credit.
+
+Keep it to a few short paragraphs. Clients and journalists skim, and search engines benefit from clear, descriptive text that supports your images.
+
+## Common mistakes
+
+- **Huge, uncompressed images** that make pages slow.
+- **Portfolios with no context**, just images and a project name.
+- **Hidden contact details**, or only a generic email address.
+- **No mobile testing**, even though many clients first browse on their phones.
+- **Outdated projects and team pages.**
+- **Ignoring local search**, missing out on clients searching for "architect in [city]".
+
+## Keeping the site alive
+
+Add new projects as they complete, update awards and publications, refresh your team page and publish occasional articles on topics clients care about, such as planning approvals, budgeting or sustainable design. A site that changes regularly signals an active practice. For costs, see [how much does an architect's website cost in India](/blog/architect-website-cost-india), and for interior practices, [website for interior designers](/blog/interior-designer-website).
 
 ## Need an architecture website?
 

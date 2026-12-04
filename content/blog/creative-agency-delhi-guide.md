@@ -15,7 +15,7 @@ faqs:
     a: 'Not necessarily. Many independent studios cover branding, design, web and content with one team, which keeps work consistent.'
 cover: ./images/creative-agency-delhi-guide/cover.jpg
 coverAlt: "Creative agency, branding agency and ad agency roles compared"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 "Creative agency" covers a lot of ground. Some agencies only design logos; others plan TV campaigns or run your Meta ads. Choosing the wrong type means paying for skills you don't need, or discovering mid-project that the agency can't deliver what you actually needed. This guide explains how the main types of agencies differ, and how to pick the right one for your stage.
@@ -67,6 +67,33 @@ A production house makes films: pre-production, shoots, editing and post-product
 - Who will work on my account day to day?
 - How do you measure success for a project like mine?
 - Can I see work you've done for a brand at my stage?
+
+## A quick decision guide
+
+If you're still unsure which kind of agency you need, start from the problem you're trying to solve:
+
+| Your problem | Start with |
+|---|---|
+| "People don't understand what we do or why we're different." | A branding agency or studio |
+| "Our brand is clear, but we need campaigns and content that get attention." | A creative agency |
+| "We need a big media campaign across TV, outdoor and digital." | An advertising agency |
+| "We get traffic but not enough sales or leads." | A digital or performance agency |
+| "We have a script and need it filmed." | A production house |
+| "We need a brand, packaging, website and launch content, fast." | An integrated studio |
+
+## How to brief whichever agency you choose
+
+Whatever type of partner you pick, a clear brief makes the difference. Share your goals, audience, the single message, budget range, timeline and who decides. See [how to write a creative brief](/blog/how-to-write-creative-brief). Ask each agency how they'd approach the problem before they talk about deliverables. The quality of their questions is one of the best signs of the quality of their work.
+
+## Making the relationship work
+
+- **Agree success measures** at the start, such as sales, enquiries, awareness or launch dates.
+- **Name one owner on your side** who consolidates feedback.
+- **Share data openly**: results, customer feedback and sales numbers help agencies improve.
+- **Review together regularly**, monthly for retainers and at each stage for projects.
+- **Keep ownership clear**: files, accounts and assets should be in your name.
+
+If you're comparing several Delhi agencies, our list of [15 questions to ask before hiring a design agency](/blog/questions-to-ask-design-agency) and our guide on [how to choose a branding agency in Delhi](/blog/choose-branding-agency-delhi) will help.
 
 ## Choosing in Delhi
 

@@ -19,7 +19,7 @@ faqs:
     a: 'You should. Confirm in writing that ownership of the final design transfers to you on payment and that you receive the editable source files.'
 cover: ./images/logo-design-cost-india/cover.jpg
 coverAlt: "A logo design budget sheet comparing freelancer and agency prices in India"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 "How much does a logo cost?" has no single answer in India. You can pay nothing for a logo-maker template or several lakhs for an agency-led identity, and both can be the right choice depending on what you're building. This guide explains the market ranges in 2026, what actually drives the price, and how to decide what level is right for your business.
@@ -83,3 +83,30 @@ A logo looks like a small file, but most of the cost is in the thinking and chec
 If you'll use it on packaging, a website and social media, you need more than a mark. Read [what's the difference between a logo and a brand identity](/faq/logo-vs-brand-identity), [branding cost for startups in India](/blog/branding-cost-startup-india) and [how to write a logo design brief](/blog/logo-design-brief).
 
 For a quote on a logo or full identity, [contact us](/contact-us) or see our [logo design](/logo-design) and [branding](/branding-agency) services.
+
+## Questions to ask before you pay
+
+1. How many original concepts will I see?
+2. How many revision rounds are included?
+3. Will I receive vector files (SVG, AI or EPS), PDF and PNG? See [logo file formats explained](/blog/logo-file-formats-explained).
+4. Will I get colour, one-colour and reversed versions, plus an icon version for small sizes?
+5. Are fonts licensed for my use?
+6. Do I get full ownership and copyright after payment?
+7. Is basic usage guidance included?
+8. Have you checked that the design isn't too close to existing marks? (A trademark search is still your responsibility.)
+
+## Red flags at low prices
+
+- Templates or clip-art presented as original work
+- Only a JPG or PNG delivered, with no vector files
+- Unlimited concepts in a day, which usually means little thought
+- No written agreement on ownership
+
+## Getting a better result for your budget
+
+- **Write a clear brief.** Use our [logo design brief template](/blog/logo-design-brief).
+- **Share competitors and references**, with notes on what you like and dislike.
+- **Judge concepts at small sizes** and in one colour.
+- **Think long-term.** A logo that lasts saves the cost of a rebrand later. See [timeless logo design](/blog/timeless-logo-design).
+
+If you're deciding between a logo and a full identity, read [logo vs brand identity](/faq/logo-vs-brand-identity). Our [logo design service](/logo-design) includes concepts, refinement and a complete file pack.

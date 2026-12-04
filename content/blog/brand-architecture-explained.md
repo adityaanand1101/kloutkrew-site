@@ -17,7 +17,7 @@ faqs:
     a: 'Most startups use a branded house: one master brand with simple, descriptive product names. It''s the cheapest to build because every launch strengthens the same brand.'
 cover: ./images/brand-architecture-explained/cover.jpg
 coverAlt: "Diagram of a parent brand linked to sub-brands and endorsed brands"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 As companies grow from one product to many, a question appears: should each new product have its own name and look, or should everything carry the main brand? That's **brand architecture**, the way a company organises its brands, sub-brands and products so customers understand how they relate. Getting it right makes launches cheaper and the portfolio clearer; getting it wrong leads to confused customers and marketing budgets spread too thin.
@@ -76,6 +76,27 @@ Your architecture shapes naming. In a branded house, product names should be des
 Map every brand, product and range you have today, and the ones planned for the next two to three years. Group them by audience, price and channel, then choose the model that fits most of the portfolio.
 
 For most startups, a branded house with a clear system is the most efficient choice. Read [logo vs brand identity](/faq/logo-vs-brand-identity) and [the brand identity process](/blog/brand-identity-process). We plan architecture in our [branding projects](/branding-agency) and apply it in [packaging design](/packaging-design-agency).
+
+## Examples of each model in practice
+
+To make the models concrete, here's how a growing company might apply each one. These are illustrative, not real brands:
+
+- **Branded house**: a studio called "Northline" offers Northline Branding, Northline Web and Northline Films. One name, one identity, with descriptive service names.
+- **Endorsed brands**: a food company launches a new snack brand called "Crunchly", with "by Northline Foods" in small type on every pack. The new brand gets its own personality, while borrowing the parent's trust.
+- **Sub-brands**: a skincare brand launches "Glow Lab" as a premium line. It shares the parent's logo and style but has its own name and slightly different look.
+- **House of brands**: a group owns a budget detergent and a luxury candle brand with completely separate identities, because their customers and price points are so different that a shared name would hurt one of them.
+
+## Common mistakes
+
+- **Creating a new brand for every product**, which multiplies marketing costs and confuses customers.
+- **Forcing everything under one name** when products serve very different audiences or price points.
+- **No naming rules**, so product names become inconsistent and hard to remember.
+- **Changing models repeatedly** as the company grows, without a long-term plan.
+- **Forgetting digital structure**: websites, social accounts and marketplace stores should reflect the architecture too.
+
+## When to revisit your architecture
+
+Review it when you add a new product category, enter a new market, acquire another company or notice customers don't understand how your products relate. A short audit can save years of confusion. See [brand audit checklist](/blog/brand-audit-checklist) and [brand naming for startups](/blog/brand-naming-for-startups). We help businesses design brand architecture through our [branding service](/branding-agency).
 
 ## Sources & further reading
 

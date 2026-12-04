@@ -20,6 +20,7 @@ faqs:
     a: 'Before a public launch, a fundraise, a move from marketplaces to your own website, or a packaging run, because changing the identity after those moments costs much more.'
 cover: ./images/brand-identity-process/cover.jpg
 coverAlt: "Five steps of the brand identity process: research, strategy, visual identity, guidelines and rollout"
+updated: 2026-12-04
 ---
 
 A **brand identity** is the set of visual and verbal tools that make a company recognisable: logo, colours, typefaces, imagery, tone of voice and the rules that hold them together. Here's how a professional brand identity project works, what each stage is for and what you should have at the end.
@@ -81,6 +82,31 @@ Everything is documented in **brand guidelines** your team, printers and freelan
 - **Designing by committee.** Agree who decides before concepts are shown.
 - **Skipping guidelines,** so the brand drifts within months.
 - **Branding after launch,** when changing packaging, signage and the website costs far more.
+
+## What you should receive at the end
+
+A finished brand identity project should leave you with everything your team, suppliers and future agencies need, without having to come back and ask:
+
+- **Logo suite**: primary, secondary and icon versions in full colour, one colour and reversed, as vector and digital files.
+- **Colour palette** with HEX, RGB, CMYK and Pantone values, plus rules for proportion and contrast.
+- **Typography** with licences, a type scale and fallback fonts for email and documents.
+- **Graphic elements**: patterns, shapes, icons or illustration style.
+- **Imagery direction**: examples of the photography or illustration style, including what to avoid.
+- **Voice principles** with sample lines.
+- **Templates** for the things you make most often, such as social posts, presentations and documents.
+- **Guidelines** that bring all of the above together. See [brand guidelines: what to include](/blog/brand-guidelines-what-to-include).
+
+## How to get the most from the process
+
+- **Give the strategy stage real time.** It feels slower than design, but it's what makes the design decisions easy later.
+- **Bring the right people to the key reviews**, and only them. Two or three decision-makers are plenty.
+- **Judge concepts on real applications**: a pack, a homepage on a phone, a social post. A logo on a white slide tells you very little.
+- **Ask "does this fit the strategy?"** before "do I like it?".
+- **Plan the rollout early.** Packaging reprints, website updates and signage all take time and budget.
+
+## Identity for growing businesses
+
+If you're adding products, entering new markets or launching sub-brands, make sure the identity system can stretch. Ask your agency to show how the system would handle a new product line or a second brand. Our guide to [brand architecture](/blog/brand-architecture-explained) explains the main models.
 
 ## Start your brand identity
 

@@ -1,7 +1,7 @@
 ---
 title: "How an AI Ad Film Is Made: The Production Process"
 description: "Step by step, how an AI-assisted ad film goes from brief to final cut: script, storyboard, generation, editing, sound, colour and versions."
-date: 2026-11-24
+date: 2027-02-20
 category: "AI Filmmaking"
 author: "Shudhanshu Jha"
 tags: ["ai ad film", "ai ad film production", "ai video production", "ad film process"]
@@ -12,42 +12,117 @@ faqs:
     a: 'Rarely. Good AI films combine generated footage with human direction, editing, sound design, colour grading and often real product shots.'
   - q: 'Who owns an AI-generated ad film?'
     a: 'Ownership depends on your contract and the tools'' terms. Agree rights clearly with your production partner.'
-draft: true   # on hold: expand to 900+ words before publishing
+  - q: 'Where do most delays happen?'
+    a: 'In approvals. Generation is fast; getting script, storyboard and edit sign-offs from busy stakeholders usually takes longer than production.'
 ---
 
-AI has made film-quality ads possible on smaller budgets. But a good **AI ad film** still follows a disciplined process.
+AI has made film-quality ads possible on budgets and timelines that used to be out of reach. But typing a prompt doesn't produce an ad. A good **AI ad film** still follows a disciplined production process, with people making the creative decisions and AI doing much of the heavy visual work.
+
+This guide walks through each step, from brief to final cut, so you know what to expect, what to approve and where your input matters most.
 
 ## 1. Brief
 
-Message, audience, channels, length, mandatory product shots and deadline.
+Everything starts with a clear brief. It should cover:
+
+- **The one message** the ad must land.
+- **The audience** and what they care about.
+- **Channels and placements**: Instagram Reels, YouTube, OTT, website, cinema.
+- **Length and versions** needed: 6, 15, 30 or 60 seconds.
+- **Mandatory product shots** and brand assets.
+- **Tone and references**: films you like, and why.
+- **Deadline and budget.**
+
+A tight brief prevents most of the problems that show up later. Our guide on [how to write a brand film brief](/blog/brand-film-brief) has a template.
 
 ## 2. Script
 
-A tight story with a clear hook in the first two seconds and one main message.
+The script turns the message into a story. For ads, it needs a hook in the first one or two seconds, one main idea and a clear ending with the product and call to action. Scripts for AI films also need to be realistic about what AI does well: strong visuals, worlds and transitions, rather than long dialogue scenes. See [how to structure a brand film script](/blog/brand-film-script-structure).
 
 ## 3. Storyboard
 
-Frame-by-frame plan, approved before production. This is where most decisions should happen.
+The storyboard is a frame-by-frame plan of the film, usually with AI-generated style frames that show the look of each shot. This is where most decisions should be made: the shots, the order, the look, the product moments and the text on screen.
+
+**Approve the storyboard properly.** Changes here are quick and cheap. Changes after generation and editing cost much more time.
 
 ## 4. Generation and capture
 
+With the storyboard approved, production begins. Different elements are handled in different ways:
+
 | Element | Approach |
 |---|---|
-| Worlds and scenes | AI image and video generation |
-| Product | Real photography or accurate 3D renders |
-| People | Generated, stock or filmed, depending on the brief |
-| Motion and transitions | Generated and edited |
+| Worlds and scenes | AI image and video generation, often many attempts per shot |
+| Product | Real photography or accurate 3D renders, composited in |
+| People | Generated, stock or filmed, depending on the brief and the realism needed |
+| Motion and transitions | Generated and refined in editing |
+| Text and logos | Added in post-production, never left to the AI |
+
+Generation is iterative. A single three-second shot might take dozens of attempts to get the right movement, lighting and consistency. Good studios use reference images, consistent styles and careful prompting to keep characters and settings consistent across shots.
+
+Product accuracy matters most. AI often changes labels, shapes and colours slightly, so serious studios use real product photography or 3D models for the product itself. Our guide to [AI product photography](/blog/ai-product-photography) explains why.
 
 ## 5. Edit, sound and colour
 
-Human editors build rhythm and story. Sound design and music make it feel finished. Colour grading keeps shots consistent.
+This is where generated clips become a film.
+
+- **Editing** builds rhythm, pacing and story, choosing the best takes and cutting tightly.
+- **Sound design** adds atmosphere and impact. Generated visuals without good sound feel empty.
+- **Music** is composed or licensed for your usage.
+- **Voiceover**, if needed, recorded by a professional or produced with licensed AI voices.
+- **Colour grading** makes shots from different sources look like one film.
+- **Graphics**: titles, product names, offers, legal lines and logos.
+
+Expect one or two rounds of edit review. Watch on the devices your audience will use, usually phones.
 
 ## 6. Versions
 
-Cut-downs for every placement: 16:9, 9:16, 1:1, 4:5. See [video aspect ratios for social](/blog/video-aspect-ratios-social).
+Most ads need several versions:
 
-## 7. Review
+- Aspect ratios: 16:9, 9:16, 1:1 and 4:5. See [video aspect ratios for social media](/blog/video-aspect-ratios-social).
+- Lengths: a full film plus 15 and 6-second cut-downs.
+- Hooks: different first seconds for testing.
+- Languages and subtitles.
 
-Check brand accuracy, product correctness and claims before release.
+Planning versions from the storyboard stage makes this fast. One advantage of AI production is that new scenes for extra versions can be generated without a reshoot.
 
-Read [AI video vs traditional shoot](/blog/ai-video-vs-traditional-shoot) and [AI ad film cost in India](/blog/ai-ad-film-cost-india), or see our [AI brand films service](/ai-brand-films).
+## 7. Review and delivery
+
+Before release, check:
+
+- **Brand accuracy**: logo, colours, fonts.
+- **Product correctness** in every frame.
+- **Claims and legal lines**, especially in regulated categories.
+- **Technical specs** for each platform.
+- **Rights**: music licences, any stock assets and the AI tools' commercial terms.
+
+Final files are delivered in every format agreed, often with raw generated clips for future use.
+
+## Timeline at a glance
+
+| Stage | Typical time |
+|---|---|
+| Brief and script | 3–7 days |
+| Storyboard | 3–5 days |
+| Generation and capture | 4–10 days |
+| Edit, sound and colour | 4–7 days |
+| Versions and delivery | 2–4 days |
+
+That's roughly two to four weeks for a short ad, faster for simple social content and longer for complex brand films.
+
+## What to prepare before kick-off
+
+- High-resolution product photos from several angles, or 3D files if you have them
+- Brand guidelines, logo files and fonts
+- Two or three reference films you like, with notes on what you like about each
+- Any legal lines, claims or disclaimers that must appear
+- The name of the person who approves each stage
+
+## Where your input matters most
+
+1. **The brief**: be clear and specific.
+2. **The script**: make sure it says what you need.
+3. **The storyboard**: this is the real approval point.
+4. **The first edit**: give consolidated feedback from one decision-maker.
+
+## How we can help
+
+We follow this process for every [AI brand film](/ai-brand-films), combining AI generation with real product imagery, professional editing, sound and colour. For costs, read [AI ad film cost in India](/blog/ai-ad-film-cost-india), and for when to shoot instead, see [AI video vs a traditional shoot](/blog/ai-video-vs-traditional-shoot). Ready to start? [Send us your brief](/contact-us).

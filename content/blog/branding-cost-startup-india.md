@@ -15,7 +15,7 @@ faqs:
     a: 'Yes. Start with strategy, logo and core identity, then add packaging, website and campaign assets as you grow, using the same system.'
 cover: ./images/branding-cost-startup-india/cover.jpg
 coverAlt: "A startup branding budget sheet on a desk next to a KloutKrew mug and sketchbook"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 Branding is one of the first big spends for a startup, and one of the easiest to get wrong in both directions: spend too little and you rebrand within a year; spend too much too early and you've locked money into assets before you know your market. This guide explains what branding costs in India in 2026, where the money goes, and how to phase it sensibly.
@@ -86,6 +86,36 @@ Spending once on a solid system is cheaper than rebranding a year later. See [si
 - Use a well-chosen website theme with custom design rather than a fully custom build
 - Use AI-assisted product visuals and films for early marketing instead of large shoots
 - Build editable templates so your team can make everyday social posts in-house
+
+## Freelancer, studio or agency?
+
+Who you hire changes the cost and what you get:
+
+| Option | Typical fit | Trade-off |
+|---|---|---|
+| Freelancer | Focused work such as a logo or templates, when you can manage the project | Lower cost; strategy and range may be limited |
+| Independent studio | Startups needing strategy, identity, packaging and web from one senior team | Mid-range cost; fewer layers than big agencies |
+| Large agency | Established companies, complex architecture, multiple markets | Higher cost; more process and people |
+
+See [branding agency vs freelancer](/blog/branding-agency-vs-freelancer) for a full comparison.
+
+## Questions to ask before you sign
+
+1. What exactly is included: strategy, naming, identity, guidelines, templates, packaging, website?
+2. How many concepts and revision rounds?
+3. Who will work on the project, and how senior are they?
+4. What's the timeline, and what do you need from us?
+5. Which files and rights do we receive at the end?
+6. What will rollout cost, such as printing, signage and website changes?
+
+## Making the most of a small budget
+
+- **Prioritise positioning and a strong core identity** over a long list of applications.
+- **Ask for templates** for the things you'll make most, so you don't pay for every social post later.
+- **Phase packaging**: design the hero SKU first, then extend the system.
+- **Use guidelines** so freelancers and new hires stay consistent.
+
+For what a full project involves, read [the brand identity process, step by step](/blog/brand-identity-process), and for launch essentials, [startup branding in India: a checklist for founders](/blog/startup-branding-agency-india).
 
 ## Get a tailored estimate
 

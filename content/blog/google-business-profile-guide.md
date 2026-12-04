@@ -15,7 +15,7 @@ faqs:
     a: 'Ask happy customers directly with a short link, at the moment they''re most satisfied, and reply to every review.'
 cover: ./images/google-business-profile-guide/cover.jpg
 coverAlt: "Google Business Profile listing and map search results illustration"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 For local searches and map results, your **Google Business Profile** is often the first impression, before anyone sees your website. When someone searches "branding agency near me" or your business name, the profile shows your reviews, photos, hours and contact details in one place. It's free, and for many local businesses it brings more enquiries than the website itself. Here's how to set it up well and keep it working.
@@ -93,6 +93,34 @@ The profile's performance section shows how people found you, calls, website cli
 If you work at clients' locations or remotely rather than receiving visitors, set a service area and hide your street address. You can still appear in local results for the areas you serve.
 
 See [AI search visibility](/blog/ai-search-visibility-geo) and [how long SEO takes](/faq/how-long-does-seo-take). We help set up local SEO as part of our [SEO service](/seo-services).
+
+## Posts and updates that work
+
+Google Business Profile lets you publish short updates, offers and events. They keep your profile looking active and give searchers more reasons to choose you. Ideas:
+
+- **New work or products**, with a good photo
+- **Offers and seasonal promotions**, with clear dates
+- **Events**, such as workshops, launches or open days
+- **Answers to common questions**
+- **Behind-the-scenes photos** of your team or space
+
+Keep posts short, use real photos and include a clear button, such as "Book", "Call" or "Learn more".
+
+## Handling negative reviews
+
+Every business gets an unhappy review eventually. How you reply matters to everyone reading later.
+
+1. **Reply promptly and politely**, without getting defensive.
+2. **Acknowledge the experience** and apologise where appropriate.
+3. **Offer to resolve it offline**, with a phone number or email.
+4. **Keep it short** and avoid sharing private details.
+5. **Fix the underlying issue** if the review points to a real problem.
+
+If a review breaks Google's policies, such as spam or offensive content, you can flag it for removal. Never post fake positive reviews to balance it out.
+
+## Using your profile with your website
+
+Your profile and website support each other. Make sure your website link points to the most relevant page, such as a location page for multi-location businesses, that your name, address and phone match exactly, and that your website includes LocalBusiness structured data. For a broader local search plan, see [local SEO for Delhi businesses](/blog/local-seo-delhi), and for site basics, our [SEO checklist for a new website](/blog/seo-checklist-new-website). Our [SEO services](/seo-services) include profile optimisation.
 
 ## Sources & further reading
 

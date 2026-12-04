@@ -19,7 +19,7 @@ faqs:
     a: 'Photography works best when the food itself is the hero. Illustration suits products where ingredients or origin tell the story, and can help premium ranges stand out.'
 cover: ./images/food-packaging-design/cover.jpg
 coverAlt: "Indian snack packs with veg and non-veg marks illustrating food packaging design"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 Food is bought with the eyes. **Food packaging design** has to make the product look delicious, signal quality and price, protect what's inside and carry a lot of mandatory information, all on a small surface that may be seen on a shelf, in a delivery app or in someone's hand at home. This guide covers what makes food packaging work and what to plan for before you print.
@@ -77,6 +77,38 @@ Many shoppers now look for recyclable or reduced packaging. Be specific and hone
 Look for food category experience, print knowledge and range thinking. Ask to see packs that have actually been printed and sold, not just mockups.
 
 Read [FMCG packaging design](/blog/fmcg-packaging-design) and [choosing a packaging design agency in India](/blog/packaging-design-agency-india). We design food and beverage packaging as part of our [packaging service](/packaging-design-agency).
+
+## Common mistakes
+
+- **Too many claims on the front.** Choose one hero claim; move the rest to the back or listing images.
+- **Food photography that oversells.** Serving suggestions should be appetising but honest about what's in the pack.
+- **Variants that look identical.** Shoppers grab the wrong flavour and blame the brand.
+- **Mandatory information added last**, squeezed into tiny type. Plan it from the start. See [food label design in India](/blog/food-label-design-india).
+- **Ignoring shelf life and storage.** Materials must protect freshness, not just look good.
+- **Designing for the shelf only**, when many sales now happen on apps.
+
+## A simple checklist
+
+- Product and flavour obvious in two seconds
+- One owned colour or distinctive element
+- Appetite appeal through photography or illustration
+- Clear variant system across the range
+- Mandatory information legible and compliant
+- Pack tested at thumbnail size and on shelf
+- Material suited to the product's shelf life
+- Physical proof checked before the full print run
+
+## After launch
+
+Watch sales by SKU and channel, read reviews for comments about the pack (hard to open, wrong flavour, looks smaller than expected) and gather feedback from retailers. Small improvements in the next print run, such as a clearer variant name or an easier-open feature, often pay back quickly.
+
+## Related reading
+
+For the full process, see [the packaging design process, step by step](/blog/packaging-design-process). For quick-commerce visibility, see [packaging for quick commerce](/blog/packaging-for-quick-commerce). For sustainable options, see [sustainable packaging for D2C brands](/blog/sustainable-packaging-d2c).
+
+## Packaging for gifting and festivals
+
+Food is one of India's most gifted categories. Consider gift-ready versions of your best-sellers for Diwali, Raksha Bandhan and weddings: a sleeve, a gift box or a festive edition. See [festive campaign planning](/blog/festive-campaign-planning-india).
 
 ## Sources & further reading
 

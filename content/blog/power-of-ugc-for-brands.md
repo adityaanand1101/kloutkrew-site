@@ -9,7 +9,7 @@ author: "Shudhanshu Jha"
 tags: ["UGC", "user generated content", "brand marketing", "social proof"]
 cover: ./images/power-of-ugc-for-brands/cover.jpg
 coverAlt: "User-generated content and testimonials spiralling upward around a phone"
-updated: 2026-11-24
+updated: 2026-12-04
 faqs:
   - q: 'What is user-generated content?'
     a: 'Content created by customers or creators rather than the brand — reviews, unboxings, photos and short videos.'
@@ -96,6 +96,34 @@ Always get explicit permission before reposting customer content, and written ag
 - Producing a few videos and never testing new hooks
 
 See [how to make scroll-stopping content](/blog/scroll-stopping-content-guide) and our [content and UGC production service](/content-ugc-production).
+
+## Building a UGC programme
+
+One-off UGC videos help, but a repeatable programme works better:
+
+1. **Start with a clear goal**: more ad creatives, more social proof on product pages, or more organic reach.
+2. **Build a creator bench** of five to fifteen creators who match your audience and deliver reliably.
+3. **Use a consistent brief** with room for each creator's style. See our [UGC brief template](/blog/ugc-brief-template).
+4. **Produce in batches**, with several hooks per video.
+5. **Test and learn**: run videos in ads, track hook rate and cost per result, and brief the next batch based on winners. See [Meta ads creative testing](/blog/meta-ads-creative-testing).
+6. **Encourage organic UGC alongside**: inserts asking customers to share, review requests with photos and reposting customer content with permission.
+
+## UGC across the funnel
+
+| Stage | How UGC helps |
+|---|---|
+| Discovery | Native-feeling Reels and Shorts that reach new audiences |
+| Consideration | Reviews, demos and before-after videos on product pages |
+| Conversion | Retargeting ads that answer common objections |
+| Retention | Customer stories in emails and WhatsApp updates |
+
+## Choosing between DIY and an agency
+
+Running UGC yourself works when volumes are small and someone on the team has time to find creators, brief, review and edit. As you scale, an agency can handle sourcing, scripting, editing and rights, and deliver more variations for testing. See [working with a UGC video agency](/blog/ugc-video-agency-guide). We produce UGC through our [content and UGC production service](/content-ugc-production).
+
+## Keep it authentic
+
+Over-edited UGC loses what makes it work. Keep natural lighting, real voices and genuine reactions, and add only captions, a clear hook and light trimming.
 
 ## Sources & further reading
 

@@ -8,7 +8,7 @@ author: "Shudhanshu Jha"
 tags: ["brand identity", "branding strategy", "visual identity", "brand design"]
 cover: ./images/brand-identity-stand-out/cover.jpg
 coverAlt: "Illustration of brand identity elements: voice, positioning, visuals and consistency"
-updated: 2026-11-24
+updated: 2026-12-04
 faqs:
   - q: 'What is the difference between a logo and a brand identity?'
     a: 'A logo is one mark; a brand identity is the system around it — colour, typography, imagery, voice and rules for using them consistently.'
@@ -83,6 +83,17 @@ Start with a brand audit: gather every piece of collateral you have and look for
 Creating a brand identity that stands out is not about being the loudest or the most colorful. It is about being **consistent, intentional, and memorable**. When your identity is cohesive, every interaction becomes a reinforcement of your message — and your message becomes impossible to ignore.
 
 See [the brand identity process](/blog/brand-identity-process), [logo vs brand identity](/faq/logo-vs-brand-identity) and our [branding service](/branding-agency).
+
+## A quick self-check
+
+Answer these honestly about your current brand:
+
+- Could a customer describe your brand's colour or look without seeing it?
+- If you removed your logo, would people still recognise your packaging, website or posts?
+- Do your website, packaging and social media look like they come from the same company?
+- Can your team explain in one sentence what makes you different?
+
+If several answers are "no", start with a [brand audit](/blog/brand-audit-checklist), then decide whether you need guidelines, a refresh or a deeper rebrand. See [8 signs your business needs a rebrand](/blog/signs-you-need-a-rebrand).
 
 ## Sources & further reading
 

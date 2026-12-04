@@ -15,7 +15,7 @@ faqs:
     a: 'Standardise dielines across sizes, limit special finishes, reduce ink colours where possible, and design a system so new SKUs reuse templates.'
 cover: ./images/fmcg-packaging-design/cover.jpg
 coverAlt: "A range of four FMCG snack packs sharing one brand block with different variant colours"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 FMCG packs live in some of the toughest environments in retail: crowded kirana shelves, modern trade aisles and quick-commerce grids. **FMCG packaging design** is about being seen and chosen in seconds, at scale, across many products, sizes and price points, and then being produced reliably in very large print runs. This guide covers what makes FMCG packaging work in India and how to plan a range that can grow.
@@ -69,6 +69,28 @@ India's languages and preferences vary by region. Some brands adapt packs with r
 ## Redesigning an existing FMCG brand
 
 Change carefully. Loyal customers find your pack by memory. Keep the strongest recognisable elements, usually colour and brand block, and modernise the rest. Many brands change in stages rather than all at once.
+
+## Testing before you print
+
+FMCG print runs are large, so mistakes are expensive. Before committing:
+
+- **Shelf test**: photograph your mock pack on a real shelf, or a realistic mock-up of one, next to competitors. Can people find it in three seconds?
+- **Thumbnail test**: view the pack at around 100 pixels wide in a quick-commerce or marketplace grid. See [packaging for quick commerce](/blog/packaging-for-quick-commerce).
+- **Distance test**: can the brand and variant be read from two metres away?
+- **Shopper feedback**: show options to a small group of real buyers in your category and ask what each pack says to them about price, quality and taste.
+- **Production check**: confirm with your printer and converter that finishes, colours and materials are achievable at your volumes and budget.
+
+## Working with distributors and retailers
+
+FMCG packs need to work for the trade as well as shoppers. Shipper cartons should be clearly labelled for warehouses and easy to open in store, and shelf-ready packaging (SRP) can help your product look organised on crowded shelves. Ask your distributors and key retailers about their requirements early: case sizes, barcode placement and any planogram constraints.
+
+## Measuring success after launch
+
+Track sales by SKU and channel, rate of sale in stores where you have data, and click-through and conversion rates on quick-commerce and marketplace listings. Compare against the period before the new pack, and gather feedback from your sales team and retailers in the first few weeks. Small adjustments, such as a bolder variant colour or a clearer claim, can often be made in the next print run.
+
+## Related reading
+
+For the step-by-step design journey, see [the packaging design process](/blog/packaging-design-process). For finishes, see [packaging printing finishes explained](/blog/packaging-printing-finishes). For food-specific rules and layout, see [food label design in India](/blog/food-label-design-india).
 
 ## Choosing an agency
 

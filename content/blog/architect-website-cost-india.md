@@ -15,7 +15,7 @@ faqs:
     a: 'Domain, hosting or platform plan, occasional updates, and optional SEO or content support.'
 cover: ./images/architect-website-cost-india/cover.jpg
 coverAlt: "An architect website on screen beside a 2026 budget sheet for design, 3D showcase, development and SEO"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 Architecture firms are judged on design, so their websites need more care than a standard business site. Prospective clients, developers and competition juries will look at your site and form an opinion about your work within seconds. This guide explains what an architect's website costs in India in 2026, what drives the price, and how to get a quote you can compare.
@@ -97,3 +97,33 @@ Comparing quotes is much easier when each studio is pricing the same scope.
 - No text on project pages, which gives search engines nothing to rank
 
 See what the site should include in [website for architects](/blog/website-for-architects), or [contact us](/contact-us) for a quote. We build [architecture websites](/website-design-agency) in India and abroad.
+
+## Sample budgets by type of practice
+
+To make the ranges more concrete, here's how budgets often line up for different practices. These are indicative, based on the market ranges above:
+
+| Practice | Typical needs | Where the budget usually sits |
+|---|---|---|
+| Solo architect or small studio starting out | Five to eight pages, a portfolio of a few projects, contact form | Template customisation or a lean custom build |
+| Established studio with a strong portfolio | Custom design, project pages with rich imagery, CMS, SEO setup | Custom design range |
+| Large firm with multiple offices or sectors | Many projects, filters, team pages, multiple locations, careers | Upper custom range or above |
+
+## Questions to ask when comparing quotes
+
+1. Is the design custom or based on a template?
+2. How many project pages and templates are included?
+3. Can we add new projects ourselves, and how easy is it?
+4. Who prepares and optimises the photography?
+5. What SEO setup is included?
+6. Which platform will you use, and why?
+7. What are the hosting and maintenance costs each year?
+8. Who owns the domain, files and content?
+
+## Getting value for money
+
+- **Invest in photography.** Your projects sell your practice; great images matter more than complex features.
+- **Start focused.** Launch with your best projects and add more over time.
+- **Choose a platform you can update** without calling a developer every time.
+- **Plan for speed.** Image-heavy portfolios must be optimised to load quickly on phones.
+
+For more on what the site should include, read [website for architects: what it needs to win clients](/blog/website-for-architects). For a second opinion on a quote, our [website design service](/website-design-agency) team is happy to help.

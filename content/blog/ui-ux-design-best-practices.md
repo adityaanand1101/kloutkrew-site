@@ -8,7 +8,7 @@ author: "Shudhanshu Jha"
 tags: ["UI UX design", "user experience", "usability", "interface design"]
 cover: ./images/ui-ux-design-best-practices/cover.jpg
 coverAlt: "UI/UX design principles shown as cards: usability, value, desirability, accessibility and credibility"
-updated: 2026-11-24
+updated: 2026-12-04
 faqs:
   - q: 'What is the difference between UI and UX?'
     a: 'UX is the overall experience and flow; UI is the visual and interactive layer people use.'
@@ -87,6 +87,31 @@ A shared library of components, styles and rules keeps products consistent as th
 Track task completion, drop-off points in key flows, form errors and support questions. They show where the experience still needs work.
 
 See our [UI/UX design service](/ui-ux-design-agency) and [website design service](/website-design-agency).
+
+## Common mistakes
+
+- **Designing for yourself.** Teams know the product too well. What feels obvious internally is often confusing to new users.
+- **Too many choices on one screen.** Every extra option slows decisions. Prioritise and hide advanced settings.
+- **Ignoring states.** Empty, loading, error and success states are part of the experience, not edge cases.
+- **Clever over clear.** Unusual icons, hidden gestures and witty labels look interesting but slow people down.
+- **Inconsistent patterns.** If buttons, menus and forms behave differently across screens, users have to relearn the product every time.
+- **Designing desktop first** when most users are on phones. See [mobile-first design](/blog/mobile-first-design).
+- **Skipping research and testing** because the deadline is close. Five users can reveal most big problems in an afternoon. See [usability testing on a budget](/blog/usability-testing-on-a-budget).
+
+## A quick UX checklist
+
+- The main task on each screen is obvious.
+- Labels use the user's words, not internal jargon.
+- Feedback appears within a moment of every action.
+- Errors explain what went wrong and how to fix it. See [UX writing and microcopy](/blog/ux-writing-microcopy).
+- Text has strong contrast and readable size.
+- Every interaction works with touch and keyboard.
+- Pages load quickly on mobile data.
+- Key journeys have been tested with real users.
+
+## Where to go next
+
+If you have a live product, start with our [UX audit checklist](/blog/ux-audit-checklist) to find the biggest problems. If you're planning a new product, read [wireframe vs mockup vs prototype](/blog/wireframe-vs-mockup-vs-prototype) to understand each design stage, and [design systems for startups](/blog/design-system-for-startups) for building consistency as you grow. For outside help, see [hiring a UI/UX design agency](/blog/ui-ux-design-agency-delhi-guide) or our [UI/UX design service](/ui-ux-design-agency).
 
 ## Sources & further reading
 

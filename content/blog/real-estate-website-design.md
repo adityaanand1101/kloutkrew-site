@@ -22,7 +22,7 @@ faqs:
     a: 'Webflow works well for brand and project sites with rich galleries and easy editing. For large listing portals with search and filters, a custom build or WordPress with a property plugin may fit better.'
 cover: ./images/real-estate-website-design/cover.jpg
 coverAlt: "A real estate website with property search, 3D walkthroughs and lead capture"
-updated: 2026-11-24
+updated: 2026-12-04
 ---
 
 A property buyer will look at a project's website several times before booking a site visit, and their family and banker will often look too. A good **real estate website** makes the project easy to understand, builds trust in the developer and makes it easy to enquire. A poor one wastes your ad budget.
@@ -94,6 +94,22 @@ Premium buyers also want the architect and design story, specifications and mate
 - Call and WhatsApp buttons on mobile
 - Short enquiry form, tracked in analytics
 - Mobile load time under three seconds
+
+## Common mistakes
+
+- **Slow pages** full of uncompressed renders and auto-playing videos, especially damaging when traffic comes from ads.
+- **Hidden price guidance**, forcing every visitor to enquire just to learn whether the project fits their budget.
+- **Floor plans as tiny images** or downloadable PDFs only.
+- **No clear location information**: maps, travel times and nearby amenities.
+- **Long enquiry forms** that put off busy buyers.
+- **Missing regulatory details** such as RERA registration numbers where required.
+- **Renders that don't match reality**, which damages trust later.
+
+## Measuring performance
+
+Track enquiries by source, form completion rate, WhatsApp and call clicks, brochure downloads and, most importantly, site visits and bookings that started on the website. Compare campaign landing pages and test one change at a time, such as the headline, hero image or form length.
+
+For the wider marketing plan, see our [real estate marketing playbook for Delhi NCR](/blog/real-estate-marketing-delhi-ncr), [branding a real estate project](/blog/real-estate-project-branding) and [video for real estate marketing](/blog/video-for-real-estate-marketing).
 
 ## Building a property website?
 
