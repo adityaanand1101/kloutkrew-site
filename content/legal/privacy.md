@@ -24,9 +24,9 @@ You can change your cookie choices at any time with **Cookie settings** in the f
 
 - **Essential:** a small amount of storage in your browser so the site works, such as remembering your cookie choice.
 - **Analytics:** Google Analytics and, where enabled, Microsoft Clarity, which show us how the site is used: visits, clicks, scrolling and anonymous heatmaps or session replays. Your browser also keeps a short history of the pages you've viewed on this site and where you first came from; if you send us a form, that history is included with it so we understand what you were interested in.
-- **Marketing:** Meta (Facebook and Instagram) and Google Ads tags, which let us show our ads to people who have visited the site and measure whether those ads lead to enquiries.
+- **Marketing:** the site can support Meta Pixel and Google Ads tags for remarketing. Those IDs are not configured at present, so no marketing tags currently load. If we enable them, they will load only with your consent and we will update this page first.
 
-For visitors in the EU, EEA, UK and Switzerland, analytics and marketing cookies are off unless you switch them on in Cookie settings. For visitors elsewhere they are on by default, and you can switch either off in Cookie settings.
+For visitors in the EU, EEA, UK and Switzerland, analytics and marketing cookies are off unless you switch them on in Cookie settings. For visitors elsewhere they are on by default, and you can switch either off in Cookie settings. We are reviewing our notice and consent flow for Indian visitors against the DPDP Rules ahead of the obligations taking effect in May 2027.
 
 We don't sell your information.
 
@@ -35,12 +35,12 @@ We don't sell your information.
 - To reply to your enquiry and, if we work together, to run the project
 - To send the newsletter, if you signed up (every email has an unsubscribe link)
 - To understand which pages and services people are interested in, and improve the site
-- With marketing cookies on, to show you our ads on other websites and apps and measure how they perform
+- If marketing tags are enabled in future, to show you our ads on other websites and apps and measure how they perform
 - To keep the site secure and working
 
 ## Who else handles it
 
-We use a small number of services to run the site, and they process data on our behalf: **Vercel** (website hosting), **FormSubmit** (delivering form submissions to our inbox), **Google** (email, Google Analytics and Google Ads), **Microsoft** (Clarity) and **Meta** (the Meta pixel, and WhatsApp if you choose to message us there). Form submissions are shared within our team so the right person can reply.
+We use a small number of services to run the site, and they process data on our behalf: **Vercel** (website hosting), **FormSubmit** (delivering form submissions to our inbox), **Google** (email, Google Analytics and, if configured, Google Ads), **Microsoft** (Clarity, if configured) and **Meta** (WhatsApp if you choose to message us there; Meta Pixel is not currently configured). Form submissions are shared within our team so the right person can reply.
 
 ## How long we keep it
 

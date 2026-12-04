@@ -1193,7 +1193,8 @@ async function main() {
     const at = svcEnd + m[0].length;
     html = html.slice(0, at) + RES_COL + html.slice(at);
     html = html.replace(/(<\/div>\s*)(<div class="footer_bottom_wrapper")/, (_, a, b) => START + a + b);
-    html = html.replace(/(<p class="footer_legal_text">\s*© 2026\. ALL RIGHTS RESERVED\.\s*<\/p>)/, '$1<p class="footer_legal_text kk-legal"><a href="/privacy">Privacy policy</a> <span aria-hidden="true">/</span> <a href="#" data-cookie-settings>Cookie settings</a></p>');
+    html = html.replace(/©\s*\d{4}/g, '© ' + new Date().getFullYear());
+    html = html.replace(/(<p class="footer_legal_text">\s*© \d{4}\. ALL RIGHTS RESERVED\.\s*<\/p>)/, '$1<p class="footer_legal_text kk-legal"><a href="/privacy">Privacy policy</a> <span aria-hidden="true">/</span> <a href="#" data-cookie-settings>Cookie settings</a></p>');
     return html.replace('</footer>', '</footer>' + FOOT_CSS);
   };
   for (const f of await (async function walk(d) { let out = []; for (const e of await fsp.readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) out = out.concat(await walk(p)); else if (e.name.endsWith('.html')) out.push(p); } return out; })(DIST)) {

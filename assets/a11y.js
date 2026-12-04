@@ -13,7 +13,6 @@
         var s = document.createElement('span'); s.className = 'kk-sr'; s.textContent = label; el.appendChild(s);
       }
     });
-    document.querySelectorAll('a.w-nav-brand[aria-label="home"]').forEach(function (a) { a.setAttribute('aria-label', 'KloutKrew Studio home'); a.removeAttribute('aria-label'); });
   }
   addEventListener('load', function () { fix(); setTimeout(fix, 1500); setTimeout(fix, 4000); });
 })();

@@ -2,7 +2,7 @@
 // Shows on each page load after 8 s on the page and a quarter of it scrolled (or exit intent on desktop).
 // Never on the contact page.
 (function () {
-  var DONE = 'kk_lead_done';
+  var DONE = 'kk_lead_done', DISMISSED = 'kk_lead_dismissed', DISMISS_DAYS = 10;
   var path = location.pathname.replace(/\/$/, '');
   if (/^\/(contact-us|404)/.test(path)) return;
   if (matchMedia('print').matches) return;
@@ -13,6 +13,8 @@
   // Shows on every page load once the visitor has spent a little time scrolling. Hidden only for someone
   // who has already sent the form from this browser (add ?popup=1 to see it anyway).
   if (!force && get(DONE)) return;
+  var dismissedAt = parseInt(get(DISMISSED) || '0', 10);
+  if (!force && dismissedAt && Date.now() - dismissedAt < DISMISS_DAYS * 86400000) return;
 
   var onBlog = path.indexOf('/blog/') === 0;
   var title = onBlog ? 'Want this done for your brand?' : 'Get a free website review';
@@ -50,13 +52,15 @@
   }
   function open(trigger) {
     if (shown) return;
-    if (window.kkConsentOpen && window.kkConsentOpen() && trigger !== 'test') return; // don't stack with the cookie bar; try again on the next check shown = true;
+    if (window.kkConsentOpen && window.kkConsentOpen() && trigger !== 'test') return; // don't stack with the cookie bar
+    shown = true;
     cleanup(); build();
     lastFocus = document.activeElement;
     requestAnimationFrame(function () { box.classList.add('is-in'); });
     if (window.gtag) gtag('event', 'lead_popup_view', { trigger: trigger, page: path });
   }
   function close() {
+    if (box) set(DISMISSED, String(Date.now()));
     if (!box) return;
     box.classList.remove('is-in');
     setTimeout(function () { if (box && box.parentNode) box.parentNode.removeChild(box); }, 300);
