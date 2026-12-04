@@ -5,7 +5,7 @@ description: How KloutKrew Studio collects, uses and protects the information yo
 updated: 2026-11-22
 ---
 
-This policy explains what information KloutKrew Studio ("we", "us") collects through kloutkrew.in, why, and the choices you have. We keep it short and in plain language.
+This policy explains what information KloutKrew Studio ("we", "us") collects through [kloutkrew.in](https://kloutkrew.in), why, and the choices you have. We keep it short and in plain language.
 
 ## Who we are
 
