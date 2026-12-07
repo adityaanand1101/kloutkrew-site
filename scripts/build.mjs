@@ -324,6 +324,29 @@ function entityPass(html) {
   }
   return html;
 }
+// Meta Pixel on every page: the loader goes in <head>, the no-JS fallback
+// image at the start of <body> (an <img> is not valid inside <head>).
+const META_PIXEL_ID = '1177817681489404';
+const META_PIXEL_HEAD = `<!-- Meta Pixel Code --><script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${META_PIXEL_ID}');
+fbq('track', 'PageView');
+</script><!-- End Meta Pixel Code -->`;
+const META_PIXEL_BODY = `<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${META_PIXEL_ID}&amp;ev=PageView&amp;noscript=1"/></noscript>`;
+function metaPixelPass(html) {
+  if (html.includes("fbq('init'") || !html.includes('</head>')) return html;
+  html = html.replace('</head>', () => META_PIXEL_HEAD + '</head>');
+  const bodyTag = html.match(/<body\b[^>]*>/i);
+  return bodyTag ? html.replace(bodyTag[0], () => bodyTag[0] + META_PIXEL_BODY) : html;
+}
+
 function seoMetaPass(html, { tags = [], trail = null } = {}) {
   if (!html.includes('</head>')) return html;
   let add = '';
@@ -1209,6 +1232,7 @@ async function main() {
     { const h2 = breadcrumbPass(html, trail); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = tickerPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = imageTitlePass(html); if (h2 !== html) { html = h2; changed = true; } }
+    { const h2 = metaPixelPass(html); if (h2 !== html) { html = h2; changed = true; } }
     if (changed) await fsp.writeFile(f, html);
   }
 
