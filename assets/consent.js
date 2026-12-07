@@ -7,7 +7,7 @@
 (function () {
   // Paste IDs here to switch these tools on (they only load for visitors who accept that category).
   var IDS = {
-    metaPixel: '',      // e.g. '123456789012345'  (Meta Events Manager > Data sources)
+    metaPixel: '1177817681489404', // (Meta Events Manager > Data sources)
     googleAds: '',      // e.g. 'AW-123456789'      (Google Ads > Tools > Google tag)
     clarity: ''         // e.g. 'abcd1234ef'         (clarity.microsoft.com > Settings > Overview)
   };
