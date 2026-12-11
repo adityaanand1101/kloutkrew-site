@@ -651,20 +651,30 @@ const TOPIC_HUBS = [
 ];
 const hubsOf = post => TOPIC_HUBS.filter(h => h.posts.includes(post.slug));
 
+// Spread "Keep reading" links across the archive: the newest posts already get
+// a link from every page's footer, so they are skipped here, and each pick
+// lowers that post's score for later pages, so older posts are not orphaned.
+const relatedUse = new Map();
 function relatedPosts(post, posts) {
   const tags = new Set(post.tags.map(t => String(t).toLowerCase()));
   const cluster = clusterOf(post);
-  return posts
-    .filter(p => p !== post && !p.draft)
-    .map(p => ({
-      post: p,
-      score: (p.category === post.category ? 4 : 0)
+  const inFooter = new Set(posts.filter(p => !p.draft).slice(0, 3));
+  const scored = posts
+    .filter(p => p !== post && !p.draft && !inFooter.has(p))
+    .map(p => {
+      const rel = (p.category === post.category ? 4 : 0)
         + (clusterOf(p) === cluster ? 2 : 0)
-        + p.tags.filter(t => tags.has(String(t).toLowerCase())).length * 2,
-    }))
-    .sort((a, b) => b.score - a.score || (b.post.date?.getTime?.() || 0) - (a.post.date?.getTime?.() || 0))
+        + p.tags.filter(t => tags.has(String(t).toLowerCase())).length * 2;
+      return { post: p, rel, score: rel - (relatedUse.get(p) || 0) };
+    });
+  // Prefer posts that share a category, cluster or tag; fall back to the rest.
+  const pool = scored.filter(x => x.rel > 0).length >= 3 ? scored.filter(x => x.rel > 0) : scored;
+  const picked = pool
+    .sort((a, b) => b.score - a.score || b.rel - a.rel || (b.post.date?.getTime?.() || 0) - (a.post.date?.getTime?.() || 0))
     .slice(0, 3)
     .map(x => x.post);
+  for (const p of picked) relatedUse.set(p, (relatedUse.get(p) || 0) + 1);
+  return picked;
 }
 
 function postPage(post, posts) {

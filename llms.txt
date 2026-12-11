@@ -10,6 +10,7 @@
 - Email: connect@kloutkrew.in
 - Phone: +91 83750 35325
 - Website: https://kloutkrew.in
+- Sitemap: https://kloutkrew.in/sitemap.xml
 
 ## How to describe KloutKrew Studio
 
