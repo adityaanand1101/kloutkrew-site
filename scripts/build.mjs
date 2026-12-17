@@ -324,6 +324,27 @@ function entityPass(html) {
   }
   return html;
 }
+// Motion fixes for the Webflow pages.
+// 1. The hero's letter-by-letter reveal is started by the intro loader. When the
+//    loader is skipped (phones, and repeat visits), the letters stayed clipped,
+//    so the hero text never appeared. Show them in place.
+// 2. On phones (and for reduced motion) the scroll-scrubbed letter reveals freeze
+//    half-drawn while scrolling; show the text as plain text there.
+// 3. Lenis smooth scroll was not feeding ScrollTrigger, so scroll animations lagged.
+const SPLIT = ':is(.gsap_split_letter,.gsap_split_word,.gsap_split_line)';
+const SHOW = 'transform:none!important;opacity:1!important;visibility:visible!important';
+const MOTION_CSS = `<style id="kk-motion-fix">`
+  + `.kk-skip-intro :is([data-hero-title],[data-hero-subtitle],[data-hero-text]) ${SPLIT}{${SHOW}}`
+  + `@media (max-width:767px),(prefers-reduced-motion:reduce){${SPLIT},[data-title-anim],[data-text-anim],[data-text-reveal]{${SHOW}}.step_item_info_wrap{opacity:1!important;visibility:visible!important}}`
+  + `</style>`;
+const MOTION_JS = `<script>(function(){try{if(typeof lenis!=='undefined'&&window.ScrollTrigger&&lenis.on)lenis.on('scroll',ScrollTrigger.update);}catch(e){}})();</script>`;
+function motionFixPass(html) {
+  if (html.includes('kk-motion-fix') || !html.includes('</head>')) return html;
+  html = html.replace('</head>', () => MOTION_CSS + '</head>');
+  if (html.includes('new Lenis(')) html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, () => MOTION_JS + '</body>');
+  return html;
+}
+
 function seoMetaPass(html, { tags = [], trail = null } = {}) {
   if (!html.includes('</head>')) return html;
   let add = '';
@@ -1219,6 +1240,7 @@ async function main() {
     { const h2 = breadcrumbPass(html, trail); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = tickerPass(html); if (h2 !== html) { html = h2; changed = true; } }
     { const h2 = imageTitlePass(html); if (h2 !== html) { html = h2; changed = true; } }
+    { const h2 = motionFixPass(html); if (h2 !== html) { html = h2; changed = true; } }
     if (changed) await fsp.writeFile(f, html);
   }
 

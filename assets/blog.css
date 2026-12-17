@@ -278,7 +278,7 @@ body, .page_wrapper { background: #fff; }
   .kb-feature-body { padding: 4px 8px 16px; }
 }
 @media (max-width: 640px) {
-  .kb-grid { grid-template-columns: 1fr; }
+  .kb-grid { grid-template-columns: minmax(0, 1fr); }
   .kb-feature { border-radius: 30px; padding: 12px; }
   .kb-feature-media { border-radius: 22px; }
   .kb-cover > picture img, .kb-cover > img, .kb-cover .kb-gen { border-radius: 24px; }
@@ -468,7 +468,8 @@ body, .page_wrapper { background: #fff; }
 /* Lazy listing */
 .kb-more-wrap { text-align: center; margin: clamp(40px, 5vw, 64px) 0 0; }
 .kb-more-wrap[hidden], .kb-card[hidden] { display: none; }
-.kb-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+/* Only the height is reserved: a placeholder width would push cards past a phone screen. */
+.kb-card { content-visibility: auto; contain-intrinsic-block-size: auto 420px; min-width: 0; }
 
 /* ---------- FAQ hub + question pages ---------- */
 .kq-hero .kl-hero-in { grid-template-columns: 1fr; }
